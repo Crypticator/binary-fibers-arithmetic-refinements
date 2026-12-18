@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the associated preprint."
+type: software
+title: "Binary Fibers and Arithmetic Refinements: Reproduction Package"
+authors:
+  - family-names: Bouftass
+    given-names: Samir
+version: "0.2"
+preferred-citation:
+  type: unpublished
+  title: "Binary Fibers and Arithmetic Refinements: From Successor Carries to Testable Conjectures"
+  authors:
+    - family-names: Bouftass
+      given-names: Samir
+  year: 2026
+  version: "0.2"

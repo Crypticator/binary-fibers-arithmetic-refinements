@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{conj}{Conjecture}
+\newtheorem{prop}{Proposition}
+\newcommand{\AND}{\mathbin{\&}}
+\newcommand{\OR}{\mathbin{\vert}}
+\newcommand{\XOR}{\mathbin{\oplus}}
+\newcommand{\sg}{s_2}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{2em}
+\title{Binary Fibers and Arithmetic Refinements\\[3pt]\large From Successor Carries to Testable Conjectures}
+\author{Samir Bouftass}
+\date{17 December 2026 \quad \textbullet \quad Preprint V0.2}
+\begin{document}
+\maketitle
+\begin{abstract}
+Binary addition with a successor decomposes the odd indices into finite fibers for the bitwise AND and OR maps. We derive their exact shapes and their residue obstructions, and establish the order of the maximal all-marked AND fiber in an independent model. For actual primes, we formulate existence and record conjectures. We then develop five further statements in four families by retaining an arithmetic coordinate that a target problem discards: binary weight, the distribution of an exchange cost, the first available position in a greedy construction, or uniform separation from rational numbers. We prove the stated implications, distinguish exact identities from finite experiments, and record the obstructions to transferring the models to primes or to irrationality bounds.
+\end{abstract}
+
+\section{Introduction}
+An arithmetic representation can preserve more data than the question it was designed to answer. A carry chain records which digits an addition changes, whereas its numerical output records only their total effect. A double exchange across a prime cut records a left and a right contribution, whereas the cost sees only their sum. Retaining the extra data yields problems with sharper tests. The central requirement is to prove that discarding the added coordinate recovers the target assertion.
+
+The paper has two main parts. Section~\ref{sec:fibers} presents three conjectures for the successor maps: existence for AND, a growing record for AND, and existence for OR. Section~\ref{sec:refine} proves the links between five further formulations and four target families. Section~\ref{sec:related} records three related digital statements separately; no claim of mutual independence or bibliographical priority is made.
+
+\section{Prime-complete fibers of the successor maps}\label{sec:fibers}
+For a nonnegative integer $i$, let $r=v_2(i+1)$, the number of trailing ones of $i$. The transition $i\mapsto i+1$ changes the lowest $r$ ones to zeros and sets the next bit. Thus
+\[
+ A(i)=i\AND(i+1)=i-2^r+1,\qquad
+ O(i)=i\OR(i+1)=i+2^r,\qquad
+ i\XOR(i+1)=2^{r+1}-1 .
+\]
+The odd indices are precisely those with $r\ge1$. We call a nonempty odd fiber \emph{prime-complete} if all its indices are prime.
+
+\begin{prop}[Exact odd fibers]
+If $b>0$ and $v_2(b)=k+1$, the odd AND fiber over $b$ is
+\[
+ \{b+2^j-1:1\le j\le k\}.
+\]
+If $c\ge0$ and $v_2(c+1)=k+1$, the odd OR fiber over $c$ is
+\[
+ \{c-2^j:1\le j\le k\}.
+\]
+These formulae include empty fibers when $k=0$. The AND fiber over zero is exceptional and infinite.
+\end{prop}
+\begin{proof}
+After the successor carry, the AND value consists of the bits above position $r$, so it is divisible by $2^{r+1}$. Conversely, when this divisibility holds, $i=b+2^r-1$ has precisely $r$ trailing ones and returns $b$. For OR the carry sets all low $r+1$ bits in the output, so $2^{r+1}$ divides $c+1$. Conversely, $i=c-2^r$ has the required trailing ones whenever that divisibility holds. The odd condition restricts $r$ to positive integers. For AND at zero every $2^r-1$ gives zero.
+\end{proof}
+
+\begin{conj}[AND existence]\label{c:and}
+For every $k\ge1$, some positive output has exactly $k$ odd AND preimages and they are all prime.
+\end{conj}
+\begin{conj}[AND record]\label{c:record}
+Let $L_A(X)$ be the largest size of a prime-complete odd AND fiber at an output $b\in[X,2X)$, with value zero for an empty maximum. As $X$ tends to infinity through powers of two,
+\[
+ L_A(X)\sim \log X/\log\log X.
+\]
+\end{conj}
+\begin{conj}[OR existence]\label{c:or}
+For every $k\ge1$, some output has exactly $k$ odd OR preimages and they are all prime.
+\end{conj}
+
+\paragraph{Local obstructions and fixed-size implications.}
+For either side set $c=b-1=2^{k+1}-1+2^{k+2}t$. Its $k$ indices are $c+2^j$ (AND) or $c-2^j$ (OR). For an odd prime $\ell$, the variable $t$ parametrizes all residues of $c$, and each separate side excludes exactly $\min(k,\operatorname{ord}_\ell(2))$ residue classes. These are the residues $\mp2^j$; zero remains available. At $\ell=2$ all indices are odd. Hence Dickson's conjecture \cite{dickson} implies Conjectures~\ref{c:and} and \ref{c:or}; it even implies the simultaneous condition in Section~\ref{sec:related}. The same argument does not control $k$ growing with $X$. For real primes, Maynard's theorem \cite{maynard} applied to sufficiently large admissible AND families gives fibers containing arbitrarily many primes without requiring every index in the fiber to be prime.
+
+\paragraph{A threshold in the independent model.}
+Mark each odd index belonging to a candidate fiber with probability $2/\log X$, independently; this model uses the same probability even for preimages just beyond the output interval. For $X=2^m$ and $1\le k\le m-2$ there are exactly $X/2^{k+2}$ outputs of valuation $k+1$ in $[X,2X)$. The expected number of complete size-$k$ fibers is $(X/4)(\log X)^{-k}$. The events are independent because distinct AND outputs have disjoint fibers. With $k=\lfloor(1-\varepsilon)\log X/\log\log X\rfloor$ for fixed $0<\varepsilon<1$, the expectation tends to infinity; the probability of no success is at most the exponential of its negative. At sizes above $(1+\varepsilon)\log X/\log\log X$, sum the expectations as a geometric series. The remaining output $b=X$ has size $m-1$ and success probability $(2/\log X)^{m-1}$, which also tends to zero. The normalized maximum therefore converges to one in probability. This establishes the scale only under independent marking. In particular, fixed-size residue or prime-tuple statements do not justify the independence or uniform estimates needed for the record.
+
+\paragraph{Finite checks.}
+For $k=2$, the AND output $40$ has odd indices $41,43$; for $k=7$, the output $483\,671\,296$ passes all seven tests. At $k=8$ the tested AND and OR outputs are respectively $176\,438\,350\,336$ and $2\,764\,581\,375$. The audit program checks the valuations, direct bitwise identities and exact primality by trial division. The accompanying table of outputs covers every size from one to eight for both operations. The results establish witnesses at the stated sizes; the manuscript does not rely on a minimality assertion. For a full interval scan the preimage range must extend beyond the upper AND-output endpoint, or fibers crossing the endpoint must be excluded explicitly.
+
+\begin{prop}[Growth of the singular series]
+Let $\nu_\ell=\min(k,\operatorname{ord}_\ell(2))$ for odd primes $\ell$. For either one-sided family the singular series is $2^kS_k$, where
+\[
+ S_k=\prod_{\ell>2}(1-\nu_\ell/\ell)(1-1/\ell)^{-k},
+ \qquad
+ \log S_k=k\log\log k+O(k).
+\]
+\end{prop}
+\begin{proof}
+When $\nu_\ell<k$, the prime $\ell$ divides $D_k=\prod_{1\le j<k}(2^j-1)$, with $\log D_k=O(k^2)$. At the other primes the logarithmic summands are $O_k(\ell^{-2})$, which proves convergence at fixed $k$. For the lower bound, the numerator for $\ell\le 2k$ is at least $1/\ell$; Chebyshev's estimate bounds the resulting loss by $O(k)$. The denominator contributes $k\log\log k+O(k)$ by Mertens' product theorem \cite{mertens}. Beyond $2k$, the local factor with $\nu_\ell=k$ is a lower bound, with logarithmic loss $O(k^2/\ell^2)$, summable to $O(k)$. For the upper bound, drop the numerators up to $k^2$ and use Mertens again. Larger primes not dividing $D_k$ have factor at most one by Bernoulli's inequality. There are $O(k^2/\log k)$ remaining primes, each contributing at most $O(k/\ell)$, so their positive contribution is $O(k/\log k)$. The factor at 2 is $2^k$.
+\end{proof}
+The treatment of exceptional primes is the standard reduction to divisors of pairwise differences; compare \cite[Lemma 2.4]{lt}. Here the odd exceptional primes are controlled by the specific Mersenne product $D_k$, with bounds explicit in the growing parameter $k$. We make no priority claim for this estimate. Substituting it into a fixed-tuple prime heuristic suggests a correction to the independent-model threshold. This substitution is not a uniform prime-tuple theorem and is not used to assert a second term in the record.
+
+\section{Five refinements of four target families}\label{sec:refine}
+
+\subsection{Polynomial prime values: digit parity and growing suffixes}
+Let $\mathbf f=(f_1,\ldots,f_s)$ be a fixed family of nonconstant, pairwise nonassociated irreducible polynomials in $\mathbb Z[T]$ with positive leading coefficients. Write $\rho_\ell$ for the number of roots of $\prod_i f_i$ modulo the prime $\ell$. Admissibility means $\rho_\ell<\ell$ for all $\ell$. Let $P_{\mathbf f}(n)$ be one when all $f_i(n)$ are prime and zero otherwise. Define the Bateman--Horn main term \cite{bh} by
+\[
+ M_{\mathbf f}(X)=
+ \left(\prod_{\ell\ {\rm prime}}(1-\rho_\ell/\ell)(1-1/\ell)^{-s}\right)
+ \int_{t_0}^{X}\prod_{i=1}^{s}(\log f_i(t))^{-1}\,dt ,
+\]
+where $t_0$ is fixed so that every $f_i(t)>1$ for $t\ge t_0$. Write $\sg(n)$ for the number of ones in the binary expansion of $n$ and $\sigma_2=1-\rho_2/2$.
+
+\begin{conj}[Parity-refined Bateman--Horn]\label{c:par}
+For every admissible $\mathbf f$ and each $j\in\{0,1\}$,
+\[
+ \sum_{\substack{1\le n\le X\\ \sg(n)\equiv j\ (2)}} P_{\mathbf f}(n)
+ \sim M_{\mathbf f}(X)/2.
+\]
+\end{conj}
+
+\begin{conj}[Digit weights after a growing dyadic suffix]\label{c:suf}
+For every admissible $\mathbf f$ and fixed modulus $m\ge2$, some $0<\theta<1$ has the following property. Uniformly over $B=2^a\le X^\theta$ with $a\ge1$, $0\le b<B$ such that all $f_i(b)$ are odd, and $j\bmod m$,
+\[
+ \sum_{\substack{u\ge0,\ 1\le Bu+b\le X\\ \sg(u)\equiv j\ (m)}}
+ P_{\mathbf f}(Bu+b)\ \sim\ M_{\mathbf f}(X)/(B\sigma_2m).
+\]
+Here uniformity means that the largest absolute relative error over those parameters tends to zero.
+\end{conj}
+
+\begin{proof}[Implications and local normalizations]
+Use $m=B=2$ in Conjecture~\ref{c:suf} and $\sg(2u+b)=\sg(u)+b$, then sum over the $2\sigma_2$ admissible parities $b$. An excluded parity can contribute only where some nonconstant polynomial equals 2, a finite set. This proves Conjecture~\ref{c:par}; summing its two counts recovers Bateman--Horn. Separately, ordinary Bateman--Horn already gives the uncolored count for each \emph{fixed} admissible suffix. Indeed, $f_i(Bu+b)$ are irreducible and nonassociated by affine substitution over $\mathbb Q$ and admissible over the integers. Their root factors agree at odd primes, the factor at 2 increases by $1/\sigma_2$, and a change of integration variable contributes $1/B$. This fixed-suffix argument provides no uniform relative error as $B$ grows. In contrast, summing Conjecture~\ref{c:suf} over $j$ would include precisely such an error estimate.
+\end{proof}
+
+
+\begin{prop}[The single linear polynomial $f(T)=T$]
+Conjecture~\ref{c:suf} holds for this family, by combining two published prime-distribution theorems.
+\end{prop}
+\begin{proof}
+Let $c_{\mathrm B}>0$ be the constant in Bourgain's prescribed-digit theorem \cite[Theorem, \S1]{bourgain}. It allows fewer than $c_{\mathrm B}K$ specified bits in $[0,2^K)$ in addition to the units bit, which is fixed at 1. Choose $\eta,\theta>0$ with $\eta+\theta<\min(c_{\mathrm B},1)$; a further restriction on $\theta$ is given below. Put $K=\lceil\log_2 X\rceil$ and $a=\log_2 B$. Decompose $[0,X)$ into binary prefix cylinders inside $[0,2^K)$, keeping the cylinders that fix at most $\lfloor\eta K\rfloor$ high bits. High bits do not overlap the prescribed low $a$ bits. On each retained cylinder of length $L$, Bourgain gives $(1+o(1))\,2L/(B\log(2^K))$ primes with suffix $b$, uniformly for odd $b$. The discarded final interval has length $O(2^{K-\lfloor\eta K\rfloor})$ and contains $O(2^{K-\lfloor\eta K\rfloor}/B+1)$ integers with that suffix, negligible compared with $X/(B\log X)$. Summing gives $\pi(X;B,b)\sim2X/(B\log X)$ uniformly; including the endpoint changes the count by at most one.
+
+On $n\equiv b\bmod B$, $\sg(\lfloor n/B\rfloor)=\sg(n)-\sg(b)$. For $1\le t<m$, apply Martin--Mauduit--Rivat \cite[Theorem 1 and Remark 2, Eq.~(9)]{mmr} with base 2 and digital phase $t\sg(n)/m$. Their bound for the von Mangoldt sum, with any real linear twist $\alpha n$, is $O((\log X)^4 X^{1-c_2\|t/m\|^2})$, where $\|\,\cdot\,\|$ is distance to the nearest integer. Thus one may take
+\[
+ \delta_m=\min(1/4,\ c_2/m^2)>0 .
+\]
+Removing prime powers and partial summation bound the unweighted prime sum by $O_m(X^{1-\delta_m}(\log X)^4)$, still uniformly in $\alpha$. Expand the suffix condition using frequencies $\alpha=r/B$, $0\le r<B$; the absolute values of their coefficients sum to 1, so this bound holds on the progression. Finally expand the weight congruence modulo $m$. For $\theta<\delta_m$, all nonzero digit frequencies contribute $o(X/(B\log X))$, while frequency zero gives $2X/(Bm\log X)$. This equals the claimed main term asymptotically because $\sigma_2=1/2$ and $M_{(T)}(X)\sim X/\log X$.
+\end{proof}
+
+\paragraph{What the bits alone give.}
+For a uniformly chosen $d$-bit word $u$, allowing leading zeros, the joint Fourier coefficient of $(\sg(u)\bmod m,u\bmod q)$ is
+\[
+ \prod_{i=0}^{d-1}
+ \big(1+\exp(2\pi\mathrm{i}(t/m+j2^i/q))\big)/2^d .
+\]
+For fixed odd $q$, adjacent factors cannot both have normalized modulus one for a nontrivial character: subtracting the two phases would force $q\mid j2^i$, hence $j=0\bmod q$ and then $t=0\bmod m$. The phase pairs range over a finite set. Their moduli therefore give uniform exponential decay in $d$ for each nontrivial character, proving equidistribution. A modulus with a power of two is handled by conditioning on its low bits before applying the odd-modulus calculation. This finite-modulus mechanism is independent of prime distribution. For $f_1(T)=T$, the parity conclusion is already a special case of Mauduit and Rivat \cite{mr}; related linear pattern results \cite{menon} do not supply the general polynomial and growing-suffix claim.
+
+For a fixed shift $h\ge0$, define $J_h(n)=\sg(n+h)-\sg(n)$. If $n=Bu+b$ and $b+h<B$, then $J_h(n)=\sg(b+h)-\sg(b)$. For any fixed list of shifts of maximum $H$, at most $H$ suffixes can cross the boundary. At fixed $B$, assuming ordinary Bateman--Horn, their total relative mass is at most $H/(B\sigma_2)$ in the limit. The same bound holds for uniformly chosen admissible suffixes. On all other suffixes the limit law agrees exactly, by the fixed-suffix computation; the joint jump law is thus recovered by letting $X\to\infty$ first and then $B\to\infty$. It is not a further strengthening of Bateman--Horn. Nor may one assume independent \emph{output} digit weights: the admissible pair $(2n+1,4n+1)$ has exactly equal weights for every $n$.
+
+\begin{table}[ht]
+\centering
+\caption{Finite counts for $(n^2+1,n^2+3)$ by input bit length. The final column compares the joint law of $(J_2,J_4)$ with fair bits conditioned on even input, in total variation.}
+\begin{tabular}{rrrr}
+\toprule
+Bits & Witnesses & Even / odd weight & Total variation\\
+\midrule
+18 & 671 & 328 / 343 & 4.63\%\\
+20 & 2,101 & 1,013 / 1,088 & 1.76\%\\
+22 & 6,883 & 3,338 / 3,545 & 1.78\%\\
+\bottomrule
+\end{tabular}
+\label{tab:poly}
+\end{table}
+
+For the comparison in Table~\ref{tab:poly}, write $u=n/2$. If $t$ is the run of ones starting at bit 1 of $u$ (starting the numbering at zero), then $J_4=1-t$. If $u$ is even, $J_2=1$; otherwise $J_2=J_4-1$. The fair-bit mass in each parity branch at run length $t$ is $2^{-t-2}$. At 22 bits, $u\equiv-1\bmod64$ forces $J_2\le-5$. That class has 113 witnesses, versus $6\,883/64$ in the fair-bit reference conditioned on the observed total. The three residues of $\sg(\lfloor n/128\rfloor)$ modulo 3 contribute 34, 38 and 41 respectively. The experiment tests digit profiles conditional on the observed witness count, rather than the main term or its asserted uniformity.
+
+\subsection{Double prime exchanges: retaining the two sides}
+At an odd prime cut $x$ choose odd primes $a<b\le x<c<e$. Set
+\[
+ L=(x-a)+(x-b),\qquad R=(c-x)+(e-x),\qquad d=L+R .
+\]
+The cost $d$ is the increase in the sum of the two primes. The inclusive Bouftass--Dot conjecture \cite{bd} asks for all even costs in a log-squared band at every sufficiently large prime cut.
+
+\begin{conj}[Balanced double exchanges]\label{c:bal}
+Some $C>0$ has the following property: for every sufficiently large prime $x$ and each even $d\in[C(\log x)^2,2C(\log x)^2]$, an exchange of cost $d$ satisfies $d/3\le L,R\le2d/3$.
+\end{conj}
+Forgetting the balance restriction gives the inclusive Bouftass--Dot statement with the same constant. Neither the reverse implication nor a proof of a log-squared coverage band is supplied. For related difference-of-prime-sums questions, see Fang and Chen \cite{fang}.
+
+
+A sharper conditional gap bound follows at the same value of $C$. If $x=p_i$ and $g_i=p_{i+1}-p_i$, the two smallest right distances give $R\ge 2g_i+g_{i+1}$. At the least even $d$ in the band, $d<C(\log p_i)^2+2$, and hence
+\[
+ 2g_i+g_{i+1}<(2C/3)(\log p_i)^2+4/3 .
+\]
+The one-gap bound has coefficient $C/3$, compared with $C/2$ from ordinary coverage at the same $C$. This comparison does not claim that the two existential statements have different truth values.
+
+\begin{table}[ht]
+\centering
+\caption{First 300 prime cuts above 10,000. Each requested even cost is counted separately at each cut.}
+\begin{tabular}{rrrr}
+\toprule
+$C$ & Cut--cost pairs & Without exchange & Without balanced exchange\\
+\midrule
+1.5 & 19,639 & 0 & 4\\
+3 & 39,272 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+At $x=10\,009$ and $d=134$, the admissible left costs are exactly $2,36,44$, all below $134/3$. For instance, $(10\,007,10\,009)$ can be exchanged for $(10\,039,10\,111)$, giving $(L,R)=(2,132)$. This separates the finite conditions, not the asymptotic conjectures, since $C$ and the starting cutoff are free.
+
+\subsection{Greedy Sidon sets: controlling the first available position}
+A Sidon sequence has distinct sums over unordered pairs allowing a repeated term. Start with $a_1=1$ and append the least $y>a_n$ preserving the Sidon condition. Define
+\[
+ D_j=\{a_v-a_u:1\le u<v\le j\},
+ \qquad
+ F_n=\bigcup_{j=1}^n(a_j+D_j).
+\]
+Then $a_{n+1}$ is the least integer above $a_n$ outside $F_n$. Indeed, any new collision has the form $y+a_u=a_j+a_v$ with $u<v\le j$, yielding $y\in F_n$, or the form $2y=a_j+a_v$, ruled out by $y>a_n$. Collisions between two sums involving $y$ once would require the same second summand. Conversely, every membership in $F_n$ above $a_n$ yields a collision.
+
+\begin{conj}[Greedy Sidon gaps]\label{c:sid}
+For every $\varepsilon>0$, $a_{n+1}-a_n=O_\varepsilon(n^{1+\varepsilon})$.
+\end{conj}
+Summing gives $a_n=O_\varepsilon(n^{2+\varepsilon})$. Inverting, and replacing $\varepsilon$ in the bound by a sufficiently small positive value, gives $A(X)\gg_\varepsilon X^{1/2-\varepsilon}$, where $A(X)$ counts sequence members at most $X$. This is the growth target in Erd\H{o}s Problem~340 \cite{e340}. The finite computation gives $a_{1024}=15\,047\,572$, with largest observed gap $177\,291$ after index 1,022. It gives little positive evidence for such short gaps. Cubic upper bounds on $a_n$ and improvements to their constants do not establish the proposed exponent.
+
+\subsection{Perturbed factorial series: uniform rational separation}
+Fix $M\ge1$, let $n_0$ be the first index with $n_0!>M$, and for any sequence of integers $1\le |b_n|\le M$ set
+\[
+ S_b=\sum_{n\ge n_0}1/(n!+b_n).
+\]
+\begin{conj}[Uniform rational separation]\label{c:fac}
+For every $M$ there exist $c_M>0$ and finite $\mu_M>0$ such that $|S_b-p/q|\ge c_M q^{-\mu_M}$ for all allowed sequences and all reduced rationals $p/q$ with $q\ge1$.
+\end{conj}
+Such a lower bound rules out equality with any rational. Adding a finite rational prefix does not change irrationality, so this would imply the bounded, nonzero perturbation problem in Erd\H{o}s 264(ii) \cite{kovac}. The set of attainable $S_b$ is compact by uniform convergence on the compact product of finite alphabets. If irrationality alone holds, then for each fixed $Q$ there is positive distance from all rationals with denominator at most $Q$: only finitely many lie in a bounded neighborhood of the set. Compactness supplies no polynomial dependence on $Q$. A proof of Conjecture~\ref{c:fac} would need control as both the denominator and the perturbation sequence vary.
+
+\section{Related digital statements}\label{sec:related}
+
+\paragraph{Simultaneous prime mirror.}
+For each $k\ge1$, ask for a center $c\equiv2^{k+1}-1\bmod 2^{k+2}$ such that all $c\pm2^j$, $1\le j\le k$, are prime. Their two lists are exactly the odd AND fiber over $c+1$ and the odd OR fiber over $c$. Opposite indices have the same XOR value $2^{j+1}-1$ and sum $2c$. At $c=15$ the three pairs are $(13,17)$, $(11,19)$ and $(7,23)$. The union is admissible: the residue $c=0$ works at each odd prime and every index is odd. This simultaneous condition follows from Dickson at each fixed $k$ and implies the two separate existence statements. These links do not supply a record law. Familiar configurations such as prime quadruplets already occur at small sizes; the point here is the common AND/OR fiber constraint.
+
+\paragraph{Schinzel's hypothesis at exact middle weight.}
+For every fixed admissible $\mathbf f$, ask that for all sufficiently large $d$, at least one $d$-bit input of weight $\lfloor d/2\rfloor$ makes all the $f_i$ prime. Different lengths give different witnesses, so this implies Schinzel's Hypothesis H \cite{schinzel}. It is not inferred from fixed congruences of the weight. For the identity polynomial $f(T)=T$, the assertion already follows from Drmota--Mauduit--Rivat \cite[Theorem 1.1]{dmr}: apply their local asymptotic in base 2 with the same $k=\lfloor d/2\rfloor$ at $x=2^d$ and $x=2^{d-1}$, then subtract. Both weights differ from the corresponding means by $O(1)$, giving
+\[
+ \#\{2^{d-1}\le p<2^d:\ \sg(p)=\lfloor d/2\rfloor\}
+ \sim \sqrt{2/(\pi d)}\, 2^{d-1}/(d\log 2).
+\]
+The conjectural step concerns general admissible polynomial families, not ordinary prime inputs alone.
+
+There is an exact local check. For a fixed odd modulus $q>1$, let $\ell=\lceil\log_2q\rceil$. In a free block of $4\ell+2$ bits, use two pairs of complementary words, of respective widths $\ell$ and $\ell+1$. The block always has $2\ell+1$ ones. As the two words before complementation vary, the variable part of the block value is
+\[
+  (1-2^\ell)v+2^{2\ell}(1-2^{\ell+1})w .
+\]
+Here $v$ and $w$ each range over a complete set of residues modulo $q$. The two coefficients together generate all residues, because $2$ is a unit and the consecutive Mersenne numbers are coprime. Translating the block up by any number of bit positions preserves this property for odd $q$. Fixing the leading bit and the admissible parity still leaves enough unused bits to reach $\lfloor d/2\rfloor$ at large $d$. This removes a fixed-wheel obstruction without addressing primality.
+
+\paragraph{Binary jumps at matched consecutive-prime gaps.}
+Let $I_d=[2^{d-1},2^d)$ and take consecutive primes $p<p+h$ both in $I_d$. Let $\lambda_d(h)$ denote the observed fraction of gaps equal to $h$, and let $P_{d,h}$ be the empirical law of $J_h(p)$. Form $Q_{d,h}$ by taking $n$ uniformly among all $n,n+h\in I_d$ with both endpoints coprime to 30, and recording $J_h(n)$. For sufficiently large $d$ the set defining $Q_{d,h}$ is nonempty whenever $\lambda_d(h)>0$. The candidate is
+\[
+ \sum_{h:\lambda_d(h)>0}\lambda_d(h)\,
+ \mathrm{TV}(P_{d,h},Q_{d,h})\longrightarrow0.
+\]
+Here $\mathrm{TV}$ is half the sum of absolute mass differences. In binary addition the sum of the input digit weights exceeds the output weight by the number of carries, giving $J_h(n)=\sg(h)-C(n,h)$ for carry count $C(n,h)$. This identity follows by summing the digit-wise addition equations, including the leading carry. Summing the gap-specific distances retains their labels; pooling first can hide a difference. The reference uses observed gaps and makes no forecast about which gap occurs next. Two implementations agree: the first counts admissible pairs one bit at a time, while the second splits the word into two blocks and combines separately enumerated histograms by the crossing carry and residue modulo 15. Both impose odd parity and both endpoint bounds. At 10 bits we also compare against direct enumeration for every observed gap.
+
+\begin{table}[ht]
+\centering
+\caption{Matched-gap joint distances. The per-gap integer certificates reproduce these values without rerunning the prime sieve.}
+\begin{tabular}{rrr}
+\toprule
+Bits & Consecutive-prime pairs & Joint total variation\\
+\midrule
+10 & 74 & 22.0174608\%\\
+21 & 73,585 & 1.6628461\%\\
+24 & 513,707 & 0.6452598\%\\
+26 & 1,894,119 & 0.3900021\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+If $A_{h,j}$ and $W_{h,j}$ count prime and reference outcomes of jump $j$ at fixed $h$, write $A_h=\sum_j A_{h,j}$ and $W_h=\sum_j W_{h,j}$. The certificate records $(h,A_h,W_h,E_h)$ with $E_h=\sum_j|W_h A_{h,j}-A_h W_{h,j}|$. The joint distance is $(\sum_h E_h/W_h)/(2\sum_h A_h)$. These finite comparisons do not establish a limiting law. Related theorems examine digit jumps on all integers \cite{sw}, digit correlations along primes \cite{amm}, or residue biases for consecutive primes \cite{los}; these are distinct comparison populations and observables.
+
+\section{What can be tested next}
+The direct local laws give exact, checkable certificates: successor fibers and forbidden residues; the suffix cutoff for carry events; the left-right split of an exchange; and the collision set of a greedy Sidon prefix. The tests supplied with the manuscript replay the concrete fiber witnesses and the data in the polynomial, exchange, Sidon and matched-gap sections. For the growing-suffix conjecture, separate the uncolored prime counts from cancellation of nonzero digit frequencies and test maxima by suffix, rather than just aggregate parity. For the balanced exchange, record all left costs at missing sites and compare several scales with the ordinary coverage band. For the factorial problem, any fixed denominator bound should be reported separately from a uniform power bound. The finite results do not settle any of the conjectures in their stated generality.
+
+\begin{thebibliography}{99}
+\bibitem{dickson} L. E. Dickson, \href{https://oeis.org/wiki/File:A_new_extension_of_Dirichlet%27s_theorem_on_prime_numbers.pdf}{A new extension of Dirichlet's theorem on prime numbers}, Messenger of Mathematics 33 (1904), 155--161.
+\bibitem{maynard} J. Maynard, \href{https://doi.org/10.1112/S0010437X16007296}{Dense clusters of primes in subsets}, Compositio Mathematica 152 (2016), 1517--1554.
+\bibitem{mertens} F. Mertens, \href{https://geodesic.mathdoc.fr/item/JRAM_1874__78_148244/}{Ein Beitrag zur analytischen Zahlentheorie}, Journal f\"ur die reine und angewandte Mathematik 78 (1874), 46--62.
+\bibitem{lt} J. D. Lichtman and J. Ter\"av\"ainen, \href{https://doi.org/10.1017/fms.2022.54}{On the Hardy--Littlewood--Chowla conjecture on average}, Forum of Mathematics, Sigma 10 (2022), e57.
+\bibitem{bh} P. T. Bateman and R. A. Horn, \href{https://doi.org/10.2307/2004056}{A heuristic asymptotic formula concerning the distribution of prime numbers}, Mathematics of Computation 16 (1962), 363--367.
+\bibitem{mr} C. Mauduit and J. Rivat, \href{https://doi.org/10.4007/annals.2010.171.1591}{Sur un probl\`eme de Gelfond : la somme des chiffres des nombres premiers}, Annals of Mathematics 171 (2010), 1591--1646.
+\bibitem{bourgain} J. Bourgain, \href{https://doi.org/10.1007/S11856-014-1129-5}{Prescribing the binary digits of primes, II}, Israel Journal of Mathematics 206 (2015), 165--182; arXiv:1307.0398.
+\bibitem{mmr} B. Martin, C. Mauduit and J. Rivat, \href{https://doi.org/10.4064/aa165-1-2}{Th\'eor\`eme des nombres premiers pour les fonctions digitales}, Acta Arithmetica 165 (2014), 11--45.
+\bibitem{menon} S. Menon, \href{https://arxiv.org/abs/2611.37382}{Gowers uniformity of primes with sum-of-digits restrictions}, arXiv:2611.37382.
+\bibitem{bd} S. Bouftass, \href{https://doi.org/10.5281/zenodo.25160316}{The Bouftass--Dot conjecture, double prime exchanges and coverage at the log-squared scale}, Zenodo (2026).
+\bibitem{fang} J.-H. Fang and Y.-G. Chen, \href{https://doi.org/10.4064/aa156-4-5}{On a problem of Sierpi\'nski}, Acta Arithmetica 156 (2012), 373--382.
+\bibitem{e340} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/340}{Erd\H{o}s Problems, No.~340}, statement and references.
+\bibitem{kovac} V. Kova\v{c} and T. Tao, \href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series}, Acta Mathematica Hungarica 175 (2025), 572--608.
+\bibitem{schinzel} A. Schinzel and W. Sierpi\'nski, \href{https://pldml.icm.edu.pl/pldml/element/bwmeta1.element.bwnjournal-article-aav4i3p185bwm}{Sur certaines hypoth\`eses concernant les nombres premiers}, Acta Arithmetica 4 (1958), 185--208.
+\bibitem{dmr} M. Drmota, C. Mauduit and J. Rivat, \href{https://doi.org/10.1112/S0010437X08003898}{Primes with an average sum of digits}, Compositio Mathematica 145 (2009), 271--292.
+\bibitem{sw} L. Spiegelhofer and M. Wallner, \href{https://doi.org/10.2422/2036-2145.202105_069}{The binary digits of $n+t$}, Annali della Scuola Normale Superiore di Pisa, Classe di Scienze 24 (2023), 1--31.
+\bibitem{amm} K. Aloui, C. Mauduit and M. Mkaouar, \href{https://doi.org/10.4064/aa200514-22-12}{On the correlation of the sum of digits along prime numbers}, Acta Arithmetica 199 (2021), 275--301.
+\bibitem{los} R. J. Lemke Oliver and K. Soundararajan, \href{https://doi.org/10.1073/pnas.1605366113}{Unexpected biases in the distribution of consecutive primes}, PNAS 113 (2016), E4446--E4454.
+\end{thebibliography}
+\end{document}
+
